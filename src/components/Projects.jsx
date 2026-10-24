@@ -1,10 +1,6 @@
 import { motion } from 'framer-motion'
-import WashiTape from './WashiTape'
 import Header from './Header'
 import { projects } from '../data/projects'
-
-const cardColors = ['#fef9c3', '#ffedd5', '#ede9fe']
-const tapeColors = ['#fde68a', '#fed7aa', '#ddd6fe']
 
 function ProjectCard({ project, index }) {
   return (
@@ -13,12 +9,11 @@ function ProjectCard({ project, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: index * 0.1 }}
-      whileHover={{ y: -4, rotate: 0.5, transition: { duration: 0.2 } }}
+      whileHover={{ y: -4, transition: { duration: 0.2 } }}
+      className="card text-left transition-shadow hover:shadow-[0_10px_40px_rgba(232,162,74,0.12)]"
       style={{
-        background: cardColors[index % cardColors.length],
-        boxShadow: '3px 4px 12px rgba(0,0,0,0.1), inset 0 -2px 6px rgba(0,0,0,0.03)',
-        borderRadius: 6,
-        padding: '20px 22px',
+        borderRadius: 10,
+        padding: '26px 26px',
         position: 'relative',
         minHeight: 160,
         width: '100%',
@@ -27,23 +22,15 @@ function ProjectCard({ project, index }) {
         gap: 10,
       }}
     >
-      <WashiTape
-        variant="stripes"
-        color={tapeColors[index % tapeColors.length]}
-        width={60}
-        height={20}
-        style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%) rotate(-2deg)', borderRadius: 2 }}
-      />
-
       {project.tag && (
         <span style={{
           alignSelf: 'flex-start',
           fontSize: 10,
           padding: '2px 8px',
           borderRadius: 10,
-          background: 'rgba(255,255,255,0.7)',
-          color: '#9ca3af',
-          border: '1px solid #e5e7eb',
+          background: 'transparent',
+          color: '#e8a24a',
+          border: '1px solid rgba(232,162,74,0.4)',
           letterSpacing: '0.04em',
           textTransform: 'uppercase',
         }}>
@@ -53,15 +40,15 @@ function ProjectCard({ project, index }) {
 
       <h3
         style={{
-          fontSize: 20,
+          fontSize: 30,
           margin: 0,
-          color: '#1f2937',
+          color: '#efe6da',
         }}
       >
         {project.name}
       </h3>
 
-      <p style={{ fontSize: 14, color: '#4b5563', margin: 0, lineHeight: 1.5 }}>
+      <p style={{ fontSize: 15, color: '#b3a698', margin: 0, lineHeight: 1.6 }}>
         {project.description}
       </p>
 
@@ -73,9 +60,10 @@ function ProjectCard({ project, index }) {
               fontSize: 11,
               padding: '2px 8px',
               borderRadius: 4,
-              border: '1.5px solid #9ca3af',
-              color: '#374151',
-              background: 'rgba(255,255,255,0.6)',
+              fontFamily: 'var(--font-mono)',
+              border: '1px solid rgba(239,230,218,0.12)',
+              color: '#b3a698',
+              background: 'rgba(239,230,218,0.03)',
             }}
           >
             {tech}
@@ -88,10 +76,10 @@ function ProjectCard({ project, index }) {
         target="_blank"
         rel="noopener noreferrer"
         style={{
-          fontSize: 13,
-          color: '#f4a0a0',
+          fontSize: 14,
+          color: '#e8a24a',
           textDecoration: 'none',
-          fontWeight: 700,
+          fontWeight: 600,
           letterSpacing: 0.3,
           alignSelf: 'flex-start',
         }}
@@ -105,7 +93,7 @@ function ProjectCard({ project, index }) {
 function Projects() {
   return (
     <section id="projects" aria-label="Side projects" className="min-h-screen flex flex-col justify-center items-center py-20 text-center">
-      <Header subtitle="things i built outside of work — did a lot, but only the ones that survived are here">Side Projects</Header>
+      <Header jp="プロジェクト" subtitle="A selection of things I've built outside of work (syok sendiri)">Side Projects</Header>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-7 max-w-[828px]">
         {projects.map((project, i) => (
