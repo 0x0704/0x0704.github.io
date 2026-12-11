@@ -75,6 +75,7 @@ html[data-template="journal"] ::selection {
 .scrap-paper-pink { background-color: #d8bab4; } /* accent 3: dusty rose */
 .scrap-paper-sage { background-color: #c2bdb4; }
 .scrap-paper-blue { background-color: #a9b8c6; }
+.scrap-paper-oat { background-color: #e2dbcf; } /* light card that sits just above the board */
 .scrap-paper-none { background: transparent; }
 .scrap-paper-lined {
   background-color: #f7f3ea;
@@ -160,6 +161,18 @@ html[data-template="journal"] ::selection {
   background: radial-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2.5px) 0 0 / 9px 9px, rgba(79, 120, 168, 0.75);
 }
 
+/* Clear sticky tape: glossy, nearly see-through, with a soft edge sheen */
+.scrap-tape-clear {
+  width: 76px;
+  height: 22px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0 2px, transparent 2px calc(100% - 2px), rgba(255, 255, 255, 0.4) calc(100% - 2px)),
+    linear-gradient(100deg, rgba(255, 255, 255, 0.05) 20%, rgba(255, 255, 255, 0.45) 45%, rgba(255, 255, 255, 0.1) 70%),
+    rgba(236, 232, 222, 0.35);
+  box-shadow: 0 1px 2px rgba(60, 40, 15, 0.08);
+  backdrop-filter: blur(0.4px);
+}
+
 /* Polaroid */
 .scrap-polaroid {
   position: relative;
@@ -170,7 +183,7 @@ html[data-template="journal"] ::selection {
 }
 
 /* Torn notebook page: ragged bottom edge.
-   The teeth are drawn as paper triangles hanging below the page (no mask),
+   The torn edge is drawn as paper hanging below the page (no mask),
    because Safari draws masks unrotated inside tilted pieces.
    The shadow sits on the wrapper so it follows the teeth. */
 :has(> .scrap-torn) {
@@ -179,7 +192,6 @@ html[data-template="journal"] ::selection {
 
 .scrap-torn {
   position: relative;
-  --torn-paper: #f7f3ea;
 }
 
 .scrap-torn::after {
@@ -188,8 +200,9 @@ html[data-template="journal"] ::selection {
   left: 0;
   right: 0;
   top: 100%;
-  height: 7px;
-  background: conic-gradient(from -45deg at bottom, var(--torn-paper) 90deg, #0000 0) 0 0 / 14px 7px repeat-x;
+  height: 12px;
+  /* irregular torn edge with a pale fibre band, repeated every 240px */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='12' viewBox='0 0 240 12'%3E%3Cpath d='M0 0 L0 7.5 L4.3 7.9 L10.9 7.3 L15.4 8.1 L18.3 7.6 L23.5 9.6 L26.0 6.1 L28.4 9.7 L33.9 4.2 L40.8 10.8 L46.1 8.3 L48.9 4.0 L53.5 4.3 L56.4 5.6 L58.6 7.2 L62.8 10.0 L67.4 8.5 L71.9 8.7 L76.2 5.9 L83.2 11.1 L89.4 9.0 L92.9 5.6 L96.4 4.4 L102.2 6.8 L108.5 6.7 L115.2 10.0 L117.2 5.4 L123.8 7.3 L130.7 6.8 L133.1 8.4 L139.0 5.8 L141.4 6.3 L148.2 9.4 L150.8 5.7 L153.3 4.3 L159.3 5.2 L164.1 7.1 L167.0 9.2 L169.7 8.5 L172.3 6.9 L175.3 5.8 L182.2 9.7 L185.7 10.3 L188.8 6.7 L195.0 8.5 L197.6 11.0 L200.6 5.8 L206.5 6.3 L210.0 4.4 L212.4 8.1 L215.6 8.2 L219.5 7.2 L226.3 7.4 L231.2 10.1 L234.1 5.0 L240 7.5 L240 0Z' fill='%23fdfbf6'/%3E%3Cpath d='M0 0 L0 6.0 L4.3 6.600601720284901 L10.9 6.072239200844088 L15.4 6.212690732220018 L18.3 5.4715141246861405 L23.5 8.364092245516414 L26.0 3.9598369772296254 L28.4 7.641372294880304 L33.9 2.475758942259868 L40.8 9.29425133126317 L46.1 7.175392382362063 L48.9 2.9535642339674606 L53.5 2.1447821862532614 L56.4 4.313911368788821 L58.6 5.354504647329948 L62.8 8.691622322015625 L67.4 6.511538583891177 L71.9 6.984240432164077 L76.2 4.547877584218316 L83.2 9.889479923880968 L89.4 7.135576006974176 L92.9 4.517468650999067 L96.4 3.12592439520985 L102.2 5.128760388611189 L108.5 4.677120149589742 L115.2 8.262836381130159 L117.2 4.063736728914974 L123.8 5.19916778580891 L130.7 5.555225344756378 L133.1 7.380110248305014 L139.0 4.47696728636539 L141.4 4.765153376021408 L148.2 8.327453308880942 L150.8 4.488495469552619 L153.3 2.8574575555532844 L159.3 3.513396692516818 L164.1 5.942105775247287 L167.0 7.765425811960622 L169.7 6.4308717240362245 L172.3 4.723407894394115 L175.3 4.011681544188513 L182.2 7.870534090501614 L185.7 8.598671678183786 L188.8 5.531583375425258 L195.0 7.4579033560432135 L197.6 9.978526963518922 L200.6 3.7077450571286192 L206.5 4.458835977508383 L210.0 2.2446747836451966 L212.4 7.074488986149078 L215.6 6.436578574107584 L219.5 5.621317132706011 L226.3 5.5234024228656615 L231.2 8.717314611644097 L234.1 2.8007708483418936 L240 6.0 L240 0Z' fill='%23f7f3ea'/%3E%3C/svg%3E") 0 0 / 240px 12px repeat-x;
   pointer-events: none;
 }
 
@@ -197,6 +210,18 @@ html[data-template="journal"] ::selection {
   background: linear-gradient(104deg, transparent 0.5%, rgba(200, 180, 150, 0.55) 2%, rgba(200, 180, 150, 0.5) 97%, transparent 99%);
   color: inherit;
   padding: 0 0.15em;
+}
+
+/* Highlighter swipe: a slightly uneven butter band over the lower part of the words */
+.scrap-highlight {
+  padding: 0 0.2em;
+  background-image: linear-gradient(100deg, transparent 0.4%, rgba(224, 207, 162, 0.85) 1.5%, rgba(224, 207, 162, 0.7) 60%, rgba(224, 207, 162, 0.8) 97%, transparent 99.5%);
+  background-repeat: no-repeat;
+  background-size: 100% 55%;
+  background-position: 0 78%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  border-radius: 0.2em 0.5em 0.3em 0.6em;
 }
 
 .scrap-link {
@@ -246,6 +271,17 @@ html[data-template="journal"] ::selection {
     radial-gradient(circle 12px at 0 50%, #0000 98%, #000) 0 0 / 100% 100% no-repeat,
     radial-gradient(circle 2.5px at 100% 50%, #0000 96%, #000) 0 0 / 100% 9px repeat-y;
   mask-composite: intersect;
+}
+
+/* Year pencilled on the stub */
+.scrap-stub-year {
+  margin-top: 0.3rem;
+  font-family: 'Caveat', cursive;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(70, 64, 58, 0.6);
+  transform: rotate(-6deg);
 }
 
 .scrap-ticket-stub {
@@ -361,11 +397,23 @@ html[data-template="journal"] ::selection {
   margin: 0.6rem 0;
 }
 
-/* Sticky note sign-off */
-.scrap-note {
-  background: #e0cfa2;
-  padding: 1.2rem 1.8rem 1.4rem;
-  line-height: 1.1;
+/* Lyric slip: the sign-off, a strip of plain paper */
+.scrap-slip {
+  margin: 0;
+  background: #f7f3ea;
+  padding: 1.1rem 1.6rem 0.9rem;
   color: #3a3633;
-  box-shadow: 0 12px 18px -10px rgba(60, 40, 15, 0.45);
+  text-align: left;
+  box-shadow: 0 10px 16px -10px rgba(60, 40, 15, 0.4);
 }
+
+.scrap-slip-credit {
+  margin-top: 0.35rem;
+  text-align: right;
+  font-family: 'Caveat', cursive;
+  font-size: 1.15rem;
+  color: rgba(70, 64, 58, 0.6);
+}
+
+.scrap-slip-credit::before { content: '— '; }
+

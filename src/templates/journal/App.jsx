@@ -5,7 +5,7 @@ import { projects } from '../../data/projects'
 import { contactLinks } from '../../constants/links'
 import heroPhoto from '../../assets/hero.webp'
 
-const SPOTIFY_TRACK_ID = '0HAUnsOCQNH1fqIvlf7Fpp'
+const SPOTIFY_TRACK_ID = '6PHWnPMFCfg74rnZT6CTsv'
 
 const skills = [
   { name: 'Expo', now: true },
@@ -35,6 +35,9 @@ const receiptItems = [
   ['trying', 'x∞'],
   [<a key="ateez" className="scrap-link" href="https://www.youtube.com/channel/UC2e4Ukj5Pfr7cb3KpJAFBdQ" target="_blank" rel="noopener noreferrer">Ateez</a>, 'on repeat'],
 ]
+
+// Year pencilled on each ticket stub, like a date scribbled on a kept ticket
+const ticketYears = { SkinSkan: '2019', Cukai: '2026' }
 
 // neutral papers plus at most three accents: blue, butter and dusty rose
 const stickerColors = ['cream', 'yellow', 'pink', 'sage']
@@ -117,8 +120,8 @@ function JournalApp() {
                   <h2 id="hello-title" className="scrap-hand text-4xl leading-none text-[#3a3633]"><span lang="ja" className="font-normal">アイナです</span></h2>
                   <div className="scrap-body mt-5 space-y-4">
                     <p>
-                      I build the things people tap and scroll through, and I&apos;ve been at it since tinkering with my childhood blog.{' '}
-                      <span className="scrap-hand whitespace-nowrap text-[1.2em] text-[#7a7068]">(I know, AI is taking my job.)</span>
+                      I build the things people tap and scroll through, and I&apos;ve been at it since tinkering with my childhood blog.
+                      <span className="mt-1 block"><span className="scrap-hand scrap-highlight text-[1.2em] text-[#5f574f]">(I know, AI is taking my job.)</span></span>
                     </p>
                   </div>
                 </div>
@@ -170,7 +173,7 @@ function JournalApp() {
             {/* Page 2: stickers */}
             <section aria-labelledby="skills-title" className="mt-20">
               <Piece tilt={-1} className="relative mx-auto max-w-3xl">
-                <div className="scrap-card scrap-paper-kraft px-6 pt-10 pb-8 sm:px-10">
+                <div className="scrap-card scrap-paper-oat px-6 pt-10 pb-8 sm:px-10">
                   <Tape className="-top-3 left-8 rotate-[-8deg]" />
                   <Tape className="-top-3 right-8 rotate-[7deg] scrap-tape-blue" />
                   <h2 id="skills-title" className="scrap-hand text-4xl text-[#3a3633]">collected along the way</h2>
@@ -194,7 +197,7 @@ function JournalApp() {
 
             {/* Page 3: tickets */}
             <section id="work" aria-labelledby="work-title" className="mt-20">
-              <h2 id="work-title" className="scrap-label mx-auto block w-fit text-center">things I made <span className="normal-case tracking-normal opacity-70">(syok sendiri)</span></h2>
+              <h2 id="work-title" className="scrap-hand text-center text-4xl text-[#3a3633]">things I made <span className="text-2xl text-[#6b6259]">(syok sendiri)</span></h2>
               <div className="mt-8 grid gap-10 md:grid-cols-2">
                 {projects.map((p, i) => (
                   <Piece key={p.name} tilt={i % 2 ? 2 : -2}>
@@ -214,6 +217,9 @@ function JournalApp() {
                       >
                         <span>admit one</span>
                         <span className="scrap-hand text-xl normal-case tracking-normal">→</span>
+                        {ticketYears[p.name] && (
+                          <span className="scrap-stub-year">&apos;{ticketYears[p.name].slice(2)}</span>
+                        )}
                       </a>
                     </article>
                   </Piece>
@@ -225,7 +231,7 @@ function JournalApp() {
 
           {/* Contact: postage stamps */}
           <footer id="contact" className="mt-24 text-center">
-            <h2 className="scrap-label inline-block">say hi</h2>
+            <h2 className="scrap-hand text-4xl text-[#3a3633]">say hi</h2>
             <ul className="mt-8 flex flex-wrap justify-center gap-6">
               {contactLinks.map(({ href, label, target }, i) => (
                 <li key={label} style={{ '--r': `${[-5, 3, -2][i % 3]}deg` }} className="scrap-stamp-wrap">
@@ -237,10 +243,15 @@ function JournalApp() {
                 </li>
               ))}
             </ul>
-            <Piece tilt={-3} className="mx-auto mt-14 w-fit">
-              <p className="scrap-note scrap-hand text-3xl">
-                <span lang="ja" className="font-normal">僕が僕のすべて</span>
-              </p>
+            <Piece tilt={-2} className="relative mx-auto mt-36 w-fit max-w-full">
+              <Tape className="scrap-tape-clear -left-6 top-1 -rotate-[38deg]" />
+              <Tape className="scrap-tape-clear -right-6 bottom-1 -rotate-[38deg]" />
+              <figure className="scrap-slip">
+                <blockquote className="scrap-hand text-2xl leading-snug sm:text-[1.7rem]">
+                  At the end of this road, where should we be?
+                </blockquote>
+                <figcaption className="scrap-slip-credit">Turbulence, ATEEZ</figcaption>
+              </figure>
             </Piece>
           </footer>
         </div>
