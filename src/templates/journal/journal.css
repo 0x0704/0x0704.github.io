@@ -141,20 +141,6 @@ html[data-template="journal"] ::selection {
   box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
 }
 
-/* Index tabs used as nav */
-.scrap-tab {
-  font-family: 'Caveat', cursive;
-  font-weight: 600;
-  font-size: 1.5rem;
-  color: #3a3633;
-  padding: 2px 16px 4px;
-  border-radius: 10px 10px 2px 2px;
-  box-shadow: 0 2px 3px rgba(60, 40, 15, 0.2);
-  transition: transform 0.2s;
-}
-
-.scrap-tab:hover { transform: translateY(-3px) rotate(-2deg); }
-
 /* Washi tape */
 .scrap-tape {
   position: absolute;
@@ -183,19 +169,28 @@ html[data-template="journal"] ::selection {
   box-shadow: 0 10px 24px -6px rgba(60, 40, 15, 0.4);
 }
 
-/* Torn notebook page: ragged bottom edge */
-/* The shadow lives on the wrapper: a filter on the masked element itself
-   makes Safari draw the torn edge unrotated and clips the shadow elsewhere */
+/* Torn notebook page: ragged bottom edge.
+   The teeth are drawn as paper triangles hanging below the page (no mask),
+   because Safari draws masks unrotated inside tilted pieces.
+   The shadow sits on the wrapper so it follows the teeth. */
 :has(> .scrap-torn) {
   filter: drop-shadow(0 8px 10px rgba(60, 40, 15, 0.22));
 }
 
 .scrap-torn {
   position: relative;
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 10px repeat-x;
-  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 10px repeat-x;
+  --torn-paper: #f7f3ea;
+}
+
+.scrap-torn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 7px;
+  background: conic-gradient(from -45deg at bottom, var(--torn-paper) 90deg, #0000 0) 0 0 / 14px 7px repeat-x;
+  pointer-events: none;
 }
 
 .scrap-mark {
@@ -336,12 +331,28 @@ html[data-template="journal"] ::selection {
   color: #4a4540;
   background: #f7f4ee;
   padding: 1.4rem 1.2rem;
-  -webkit-mask:
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 10px 51% repeat-x,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 51% repeat-x;
-  mask:
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 10px 51% repeat-x,
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 51% repeat-x;
+  position: relative;
+}
+
+/* Zigzag ends drawn as paper teeth above and below (no mask, see .scrap-torn) */
+.scrap-receipt::before,
+.scrap-receipt::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  pointer-events: none;
+}
+
+.scrap-receipt::before {
+  bottom: 100%;
+  background: conic-gradient(from 135deg at top, #f7f4ee 90deg, #0000 0) 0 0 / 10px 5px repeat-x;
+}
+
+.scrap-receipt::after {
+  top: 100%;
+  background: conic-gradient(from -45deg at bottom, #f7f4ee 90deg, #0000 0) 0 0 / 10px 5px repeat-x;
 }
 
 .scrap-receipt hr {

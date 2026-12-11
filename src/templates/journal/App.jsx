@@ -5,7 +5,7 @@ import { projects } from '../../data/projects'
 import { contactLinks } from '../../constants/links'
 import heroPhoto from '../../assets/hero.webp'
 
-const SPOTIFY_TRACK_ID = '2KnNV0Ahhb5qkK83LKymZE'
+const SPOTIFY_TRACK_ID = '0HAUnsOCQNH1fqIvlf7Fpp'
 
 const skills = [
   { name: 'Expo', now: true },
@@ -78,18 +78,6 @@ function CutTitle({ letters, offset = 0 }) {
   ))
 }
 
-// Nav tabs scroll their section to the middle of the screen.
-// A section taller than the screen lines up with the top instead, so its start isn't cut off.
-function scrollToSection(e) {
-  const id = e.currentTarget.getAttribute('href').slice(1)
-  const el = document.getElementById(id)
-  if (!el) return
-  e.preventDefault()
-  const fits = el.offsetHeight < window.innerHeight * 0.9
-  el.scrollIntoView({ block: fits ? 'center' : 'start' })
-  history.replaceState(null, '', `#${id}`)
-}
-
 function JournalApp() {
   // the title letters start jumbled and slide into place on hover (or tap on touch screens)
   const [settled, setSettled] = useState(false)
@@ -107,11 +95,6 @@ function JournalApp() {
               </span>
             </h1>
             <p className="scrap-label mt-6 inline-block">Front End Developer</p>
-            <nav aria-label="Sections" className="mt-7 flex flex-wrap justify-center gap-3">
-              <a className="scrap-tab scrap-paper-yellow" href="#hello" onClick={scrollToSection}>about</a>
-              <a className="scrap-tab scrap-paper-pink" href="#work" onClick={scrollToSection}>things I made</a>
-              <a className="scrap-tab scrap-paper-sage" href="#contact" onClick={scrollToSection}>say hi</a>
-            </nav>
           </header>
 
           <main id="main-content">
