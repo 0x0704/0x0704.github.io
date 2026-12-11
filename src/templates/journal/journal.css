@@ -1,0 +1,354 @@
+/* Template 3: scrapbook journal. Page-level rules only apply when this template is active. */
+html[data-template="journal"] body {
+  margin: 0;
+  background: #d4ccc0;
+  color: #3a3633;
+  font-family: 'Newsreader', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+html[data-template="journal"] {
+  scroll-behavior: smooth;
+}
+
+html[data-template="journal"] *:focus-visible {
+  outline: 2px solid #4f78a8;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+html[data-template="journal"] ::selection {
+  background: rgba(79, 120, 168, 0.2);
+}
+
+/* Cardstock board with a little fibre texture */
+.scrap-board {
+  background-color: #d4ccc0;
+  background-image:
+    radial-gradient(rgba(120, 90, 50, 0.09) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.25) 1px, transparent 1px);
+  background-size: 6px 6px, 9px 9px;
+  background-position: 0 0, 2px 4px;
+}
+
+/* Soft vignette over everything, like an old photo */
+.scrap-board::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(ellipse at 50% 40%, transparent 55%, rgba(60, 52, 45, 0.22) 100%);
+}
+
+.scrap-board > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Faded photo */
+.scrap-faded {
+  filter: saturate(0.7) sepia(0.18) contrast(0.94) brightness(1.02);
+}
+
+.scrap-hand {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+}
+
+.scrap-body {
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: #4a4540;
+}
+
+.scrap-piece {
+  position: relative;
+}
+
+/* Paper colours */
+.scrap-paper-cream { background-color: #f1ece2; }
+.scrap-paper-kraft { background-color: #b8b1a6; }
+.scrap-paper-rust { background-color: #4f78a8; color: #f1ece2; } /* accent 1: blue */
+.scrap-paper-ink { background-color: #3a3633; color: #f1ece2; }
+.scrap-paper-yellow { background-color: #e0cfa2; } /* accent 2: butter */
+.scrap-paper-pink { background-color: #d8bab4; } /* accent 3: dusty rose */
+.scrap-paper-sage { background-color: #c2bdb4; }
+.scrap-paper-blue { background-color: #a9b8c6; }
+.scrap-paper-none { background: transparent; }
+.scrap-paper-lined {
+  background-color: #f7f3ea;
+  background-image: repeating-linear-gradient(transparent 0 31px, rgba(110, 140, 190, 0.28) 31px 32px);
+  background-position: 0 14px;
+}
+
+/* Cut-out title letters */
+.scrap-title {
+  margin: 0;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.scrap-letter {
+  display: inline-block;
+  min-width: 0.7em;
+  margin: 0 0.04em;
+  padding: 0.08em 0.14em 0.12em;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  color: #3a3633;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: 1px 2px 3px rgba(60, 40, 15, 0.25);
+}
+
+.scrap-letter:nth-child(3n + 1) { font-family: 'Fraunces', serif; font-style: italic; }
+.scrap-letter:nth-child(3n + 2) { font-family: 'DM Mono', monospace; text-transform: uppercase; font-size: clamp(2.2rem, 7.5vw, 3.8rem); }
+.scrap-letter:nth-child(3n) { font-family: 'Caveat', cursive; font-weight: 700; }
+/* Jumbled until hovered, then each scrap slides back into place one after another */
+.scrap-title {
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scrap-title .scrap-letter {
+  transform: translate(var(--dx, 0), var(--dy, 0)) rotate(var(--sr, 0deg));
+  transition: transform 0.7s cubic-bezier(0.34, 1.45, 0.64, 1);
+  transition-delay: calc(var(--i, 0) * 35ms);
+}
+
+.scrap-title:hover .scrap-letter,
+.scrap-title.is-settled .scrap-letter {
+  transform: rotate(var(--r, 0deg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrap-title .scrap-letter { transform: rotate(var(--r, 0deg)); transition: none; }
+}
+
+.scrap-letter.scrap-paper-rust,
+.scrap-letter.scrap-paper-ink { color: #f1ece2; }
+.scrap-letter.scrap-paper-none { box-shadow: none; padding-inline: 0; min-width: 0; }
+
+/* Label-maker strip */
+.scrap-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #f1ece2;
+  background: #3a3633;
+  padding: 6px 12px;
+  transform: rotate(-1.5deg);
+  box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Index tabs used as nav */
+.scrap-tab {
+  font-family: 'Caveat', cursive;
+  font-weight: 600;
+  font-size: 1.5rem;
+  color: #3a3633;
+  padding: 2px 16px 4px;
+  border-radius: 10px 10px 2px 2px;
+  box-shadow: 0 2px 3px rgba(60, 40, 15, 0.2);
+  transition: transform 0.2s;
+}
+
+.scrap-tab:hover { transform: translateY(-3px) rotate(-2deg); }
+
+/* Washi tape */
+.scrap-tape {
+  position: absolute;
+  z-index: 2;
+  width: 92px;
+  height: 26px;
+  background: rgba(214, 204, 180, 0.7);
+  -webkit-mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+  mask: linear-gradient(90deg, transparent 0 3px, #000 3px calc(100% - 3px), transparent calc(100% - 3px));
+}
+
+.scrap-tape-pink {
+  background: repeating-linear-gradient(45deg, rgba(205, 170, 168, 0.8) 0 6px, rgba(222, 198, 194, 0.8) 6px 12px);
+}
+
+.scrap-tape-blue {
+  background: radial-gradient(rgba(255, 255, 255, 0.7) 2px, transparent 2.5px) 0 0 / 9px 9px, rgba(79, 120, 168, 0.75);
+}
+
+/* Polaroid */
+.scrap-polaroid {
+  position: relative;
+  margin: 0;
+  background: #f6f2ea;
+  padding: 12px 12px 8px;
+  box-shadow: 0 10px 24px -6px rgba(60, 40, 15, 0.4);
+}
+
+/* Torn notebook page: ragged bottom edge */
+.scrap-torn {
+  position: relative;
+  box-shadow: 0 10px 24px -8px rgba(60, 40, 15, 0.35);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 10px repeat-x;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 10px) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 14px 10px repeat-x;
+  filter: drop-shadow(0 8px 10px rgba(60, 40, 15, 0.2));
+}
+
+.scrap-mark {
+  background: linear-gradient(104deg, transparent 0.5%, rgba(200, 180, 150, 0.55) 2%, rgba(200, 180, 150, 0.5) 97%, transparent 99%);
+  color: inherit;
+  padding: 0 0.15em;
+}
+
+.scrap-link {
+  color: #4f78a8;
+  text-decoration: underline wavy rgba(79, 120, 168, 0.5);
+  text-underline-offset: 0.22em;
+}
+
+.scrap-card {
+  position: relative;
+  box-shadow: 0 10px 24px -8px rgba(60, 40, 15, 0.4);
+}
+
+/* Die-cut stickers */
+.scrap-sticker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  color: #3a3633;
+  padding: 0.45em 0.95em;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 5px rgba(60, 40, 15, 0.3);
+  transform: rotate(var(--r, 0deg));
+}
+
+.scrap-star { color: #4f78a8; }
+
+/* Ticket stubs */
+.scrap-ticket {
+  display: flex;
+  filter: drop-shadow(0 8px 10px rgba(60, 40, 15, 0.28));
+}
+
+/* Each half has its own notch plus a row of half-holes, so together they make the perforation */
+.scrap-ticket-main {
+  flex: 1;
+  background: #f1ece2;
+  padding: 1.4rem 1.2rem 1.4rem 1.8rem;
+  -webkit-mask:
+    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle 2.5px at 100% 50%, #0000 96%, #000) 0 0 / 100% 9px repeat-y;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 12px at 0 50%, #0000 98%, #000) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle 2.5px at 100% 50%, #0000 96%, #000) 0 0 / 100% 9px repeat-y;
+  mask-composite: intersect;
+}
+
+.scrap-ticket-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  width: 5.5rem;
+  padding: 1rem 1.2rem 1rem 0.8rem;
+  background: #e0cfa2;
+  color: #3a3633;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+  -webkit-mask:
+    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle 2.5px at 0 50%, #0000 96%, #000) 0 0 / 100% 9px repeat-y;
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 12px at 100% 50%, #0000 98%, #000) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle 2.5px at 0 50%, #0000 96%, #000) 0 0 / 100% 9px repeat-y;
+  mask-composite: intersect;
+  transform-origin: 0 100%;
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.3, 1), background 0.2s;
+}
+
+/* Hovering the ticket tears the stub away along the perforation */
+.scrap-ticket:hover .scrap-ticket-stub,
+.scrap-ticket:focus-within .scrap-ticket-stub {
+  transform: translate(3px, 2px) rotate(3deg);
+}
+
+.scrap-ticket-main {
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.scrap-ticket:hover .scrap-ticket-main,
+.scrap-ticket:focus-within .scrap-ticket-main {
+  transform: rotate(-0.3deg);
+}
+
+.scrap-ticket-stub:hover { background: #c9d6e4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .scrap-ticket-stub,
+  .scrap-ticket-main { transition: background 0.2s; }
+}
+
+/* Postage stamps */
+.scrap-stamp-wrap { transform: rotate(var(--r, 0deg)); }
+
+.scrap-stamp {
+  display: block;
+  padding: 9px;
+  background: radial-gradient(circle at center, transparent 4px, #f6f2ea 4.5px) -6px -6px / 12px 12px;
+  filter: drop-shadow(0 3px 4px rgba(60, 40, 15, 0.3));
+  transition: transform 0.2s;
+}
+
+.scrap-stamp:hover { transform: translateY(-3px) rotate(2deg); }
+
+.scrap-stamp-inner {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 5.5rem;
+  color: #3a3633;
+  outline: 1.5px solid rgba(255, 255, 255, 0.7);
+  outline-offset: -6px;
+}
+
+/* Till receipt with zigzag torn ends */
+.scrap-receipt {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #4a4540;
+  background: #f7f4ee;
+  padding: 1.4rem 1.2rem;
+  filter: drop-shadow(0 6px 8px rgba(60, 40, 15, 0.22));
+  -webkit-mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 10px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 51% repeat-x;
+  mask:
+    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) top / 10px 51% repeat-x,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / 10px 51% repeat-x;
+}
+
+.scrap-receipt hr {
+  border: 0;
+  border-top: 1px dashed rgba(74, 69, 64, 0.4);
+  margin: 0.6rem 0;
+}
+
+/* Sticky note sign-off */
+.scrap-note {
+  background: #e0cfa2;
+  padding: 1.2rem 1.8rem 1.4rem;
+  line-height: 1.1;
+  color: #3a3633;
+  box-shadow: 0 12px 18px -10px rgba(60, 40, 15, 0.45);
+}

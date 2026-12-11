@@ -19,13 +19,13 @@
   box-sizing: border-box;
 }
 
-*:focus-visible {
+html[data-template="film"] *:focus-visible {
   outline: 2px solid var(--color-amber);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-::selection {
+html[data-template="film"] ::selection {
   background: rgba(232, 162, 74, 0.35);
   color: var(--color-bone);
 }
@@ -34,7 +34,7 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
+html[data-template="film"] body {
   font-family: var(--font-sans);
   color: var(--color-bone);
   background:
@@ -49,7 +49,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3, h4 {
+html[data-template="film"] :is(h1, h2, h3, h4) {
   font-family: var(--font-display);
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -202,4 +202,9 @@ h1, h2, h3, h4 {
   }
   .ateez-link:hover .ateez-ship svg,
   .ateez-link:focus-visible .ateez-ship svg { animation: none; }
+}
+
+/* Before the template loads, paint the default (scrapbook) board colour instead of a white flash */
+html:not([data-template]) body {
+  background: #d4ccc0;
 }
