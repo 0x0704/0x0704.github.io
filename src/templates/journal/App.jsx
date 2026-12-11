@@ -5,7 +5,7 @@ import { projects } from '../../data/projects'
 import { contactLinks } from '../../constants/links'
 import heroPhoto from '../../assets/hero.webp'
 
-const SPOTIFY_TRACK_ID = '0fmdJr4UEfmqFCGFswAJPe'
+const SPOTIFY_TRACK_ID = '2wj2Mh7Zmp036eH1aY6nAW'
 
 const skills = [
   { name: 'Expo', now: true },
@@ -32,8 +32,8 @@ const RECEIPT_DATE = new Date().toLocaleDateString('en-GB', { day: '2-digit', mo
 const receiptItems = [
   [<span key="ja" lang="ja">日本語</span>, 'in progress'],
   ['daily laughs', 'x1'],
+  ['trying', 'x∞'],
   [<a key="ateez" className="scrap-link" href="https://www.youtube.com/channel/UC2e4Ukj5Pfr7cb3KpJAFBdQ" target="_blank" rel="noopener noreferrer">Ateez</a>, 'on repeat'],
-  ['side projects', 'syok sendiri'],
 ]
 
 // neutral papers plus at most three accents: blue, butter and dusty rose
@@ -78,6 +78,18 @@ function CutTitle({ letters, offset = 0 }) {
   ))
 }
 
+// Nav tabs scroll their section to the middle of the screen.
+// A section taller than the screen lines up with the top instead, so its start isn't cut off.
+function scrollToSection(e) {
+  const id = e.currentTarget.getAttribute('href').slice(1)
+  const el = document.getElementById(id)
+  if (!el) return
+  e.preventDefault()
+  const fits = el.offsetHeight < window.innerHeight * 0.9
+  el.scrollIntoView({ block: fits ? 'center' : 'start' })
+  history.replaceState(null, '', `#${id}`)
+}
+
 function JournalApp() {
   // the title letters start jumbled and slide into place on hover (or tap on touch screens)
   const [settled, setSettled] = useState(false)
@@ -96,15 +108,15 @@ function JournalApp() {
             </h1>
             <p className="scrap-label mt-6 inline-block">Front End Developer</p>
             <nav aria-label="Sections" className="mt-7 flex flex-wrap justify-center gap-3">
-              <a className="scrap-tab scrap-paper-yellow" href="#hello">about</a>
-              <a className="scrap-tab scrap-paper-pink" href="#work">things I made</a>
-              <a className="scrap-tab scrap-paper-sage" href="#contact">say hi</a>
+              <a className="scrap-tab scrap-paper-yellow" href="#hello" onClick={scrollToSection}>about</a>
+              <a className="scrap-tab scrap-paper-pink" href="#work" onClick={scrollToSection}>things I made</a>
+              <a className="scrap-tab scrap-paper-sage" href="#contact" onClick={scrollToSection}>say hi</a>
             </nav>
           </header>
 
           <main id="main-content">
             {/* Page 1: hello */}
-            <section id="hello" aria-labelledby="hello-title" className="mt-16 grid items-start gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+            <section id="hello" aria-labelledby="hello-title" className="mt-16 grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
               <Piece tilt={-4} className="relative mx-auto w-64 sm:w-72">
                 <figure className="scrap-polaroid">
                   <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[-4deg]" />
@@ -135,7 +147,7 @@ function JournalApp() {
               <Piece tilt={1} className="relative w-full">
                 <div className="scrap-card scrap-paper-cream px-5 pt-9 pb-6">
                   <Tape className="-top-3 left-1/2 -translate-x-1/2 rotate-[2deg] scrap-tape-pink" />
-                  <h2 id="song-title" className="scrap-hand mb-3 text-3xl text-[#3a3633]">song stuck in my head ♪</h2>
+                  <h2 id="song-title" className="scrap-hand mb-3 text-3xl text-[#3a3633]">stuck in my head</h2>
                   <iframe
                     src={`https://open.spotify.com/embed/track/${SPOTIFY_TRACK_ID}?utm_source=generator`}
                     title="Song on repeat lately, on Spotify"
@@ -168,7 +180,7 @@ function JournalApp() {
                     <span className="text-right">still figuring<br />it out</span>
                   </div>
                   <hr />
-                  <p className="text-center text-[10px] opacity-70">thank you, come again</p>
+                  <p className="text-center text-[10px] opacity-70">no refunds on time spent</p>
                 </div>
               </Piece>
             </section>
@@ -178,7 +190,7 @@ function JournalApp() {
                 <div className="scrap-card scrap-paper-kraft px-6 pt-10 pb-8 sm:px-10">
                   <Tape className="-top-3 left-8 rotate-[-8deg]" />
                   <Tape className="-top-3 right-8 rotate-[7deg] scrap-tape-blue" />
-                  <h2 id="skills-title" className="scrap-hand text-4xl text-[#3a3633]">My sticker collection</h2>
+                  <h2 id="skills-title" className="scrap-hand text-4xl text-[#3a3633]">collected along the way</h2>
                   <p className="scrap-hand text-xl text-[#5a5048]">the starred ones are what I use right now</p>
                   <ul className="mt-6 flex flex-wrap gap-x-3 gap-y-4">
                     {skills.map(({ name, now }, i) => (
@@ -218,7 +230,7 @@ function JournalApp() {
                         aria-label={`${p.name} code on ${p.linkLabel}`}
                       >
                         <span>admit one</span>
-                        <span className="scrap-hand text-xl normal-case tracking-normal">code →</span>
+                        <span className="scrap-hand text-xl normal-case tracking-normal">→</span>
                       </a>
                     </article>
                   </Piece>

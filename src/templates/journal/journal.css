@@ -276,9 +276,9 @@ html[data-template="journal"] ::selection {
   transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.3, 1), background 0.2s;
 }
 
-/* Hovering the ticket tears the stub away along the perforation */
-.scrap-ticket:hover .scrap-ticket-stub,
-.scrap-ticket:focus-within .scrap-ticket-stub {
+/* Hovering the "admit one" stub tears it away along the perforation */
+.scrap-ticket-stub:hover,
+.scrap-ticket-stub:focus-visible {
   transform: translate(3px, 2px) rotate(3deg);
 }
 
@@ -286,8 +286,8 @@ html[data-template="journal"] ::selection {
   transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.3, 1);
 }
 
-.scrap-ticket:hover .scrap-ticket-main,
-.scrap-ticket:focus-within .scrap-ticket-main {
+.scrap-ticket:has(.scrap-ticket-stub:hover) .scrap-ticket-main,
+.scrap-ticket:has(.scrap-ticket-stub:focus-visible) .scrap-ticket-main {
   transform: rotate(-0.3deg);
 }
 
