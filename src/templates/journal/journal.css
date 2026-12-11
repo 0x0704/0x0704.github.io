@@ -377,18 +377,19 @@ html[data-template="journal"] ::selection {
   position: absolute;
   left: 0;
   right: 0;
-  height: 5px;
+  height: 7px;
   pointer-events: none;
 }
 
 .scrap-receipt::before {
-  bottom: 100%;
-  background: conic-gradient(from 135deg at top, #f7f4ee 90deg, #0000 0) 0 0 / 10px 5px repeat-x;
+  /* overlaps the paper by 2px so no hairline gap shows when the receipt is tilted */
+  bottom: calc(100% - 2px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M0 7V5.2L5 0l5 5.2V7z' fill='%23f7f4ee'/%3E%3C/svg%3E") 0 0 / 10px 7px repeat-x;
 }
 
 .scrap-receipt::after {
-  top: 100%;
-  background: conic-gradient(from -45deg at bottom, #f7f4ee 90deg, #0000 0) 0 0 / 10px 5px repeat-x;
+  top: calc(100% - 2px);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M0 0v1.8L5 7l5-5.2V0z' fill='%23f7f4ee'/%3E%3C/svg%3E") 0 0 / 10px 7px repeat-x;
 }
 
 .scrap-receipt hr {
