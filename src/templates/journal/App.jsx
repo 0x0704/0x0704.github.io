@@ -5,7 +5,7 @@ import { projects } from '../../data/projects'
 import { contactLinks } from '../../constants/links'
 import heroPhoto from '../../assets/hero.webp'
 
-const SPOTIFY_TRACK_ID = '2wj2Mh7Zmp036eH1aY6nAW'
+const SPOTIFY_TRACK_ID = '2KnNV0Ahhb5qkK83LKymZE'
 
 const skills = [
   { name: 'Expo', now: true },
